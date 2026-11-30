@@ -11,6 +11,8 @@ saisit est conservé.
 
 - **`GET /api/third_party/clients`** — tous vos clients, page par page
 - **`GET /api/third_party/clients/{id}`** — un seul client, par son `id`
+- **`POST /api/third_party/clients/{id}/dashboard-link`** — un lien d'accès direct à son dashboard, sur option, voir
+  [Lien du dashboard](./dashboard.md#le-lien-direct-sur-option)
 
 Les en-têtes, l'enveloppe de réponse et les erreurs communes sont décrits dans la
 [vue d'ensemble](./presentation.md#appeler-une-route-de-lecture).
@@ -97,8 +99,7 @@ GET /api/third_party/clients/qlw_3b7e91d0-5c2a-4f8e-b1d6-0a9c4e27f513
 ```
 
 Le client arrive dans `results`, sans pagination. Utile pour relire un client reçu par un
-[événement](./webhooks/evenements.md). Pour ouvrir son dashboard, voir le
-[lien direct](./dashboard.md#le-lien-direct-sur-option).
+[événement](./webhooks/evenements.md).
 
 ## Erreurs
 

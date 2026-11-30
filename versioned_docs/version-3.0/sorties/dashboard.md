@@ -47,8 +47,7 @@ Sur demande, nous activons pour votre compte un lien propre à chaque client, qu
 dashboard, sans email ni code. Contrairement à l'adresse de votre espace, ce lien donne accès au compte.
 
 - **À usage unique, valable 7 jours** — un lien déjà utilisé ou expiré ramène à l'écran d'accès
-- **Dans l'accusé de réception de vos loads** — champ `clients[].dashboard_url`
-- **Régénéré à la demande** — `POST /api/third_party/clients/{id}/dashboard-link`, voir ci-dessous
+- **Généré à la demande** — `POST /api/third_party/clients/{id}/dashboard-link`, voir ci-dessous
 - **Réservé à votre client** — ce lien ouvre son compte : générez-le au moment où il clique, ne le transmettez à
   personne d'autre
 
