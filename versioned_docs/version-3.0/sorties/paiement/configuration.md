@@ -10,7 +10,8 @@ import TabItem from '@theme/TabItem';
 ## Mise en service
 
 1. Vous nous transmettez l'URL de votre endpoint de staging
-2. Nous vous transmettons le secret de signature de staging, par lien à usage unique
+2. Nous convenons du secret de signature de staging : vous le choisissez (au moins 32 caractères
+   aléatoires) ou nous le générons. Il circule par lien à usage unique, jamais par email
 3. Nous envoyons un événement de test signé (`event_type: "ping"`) : votre endpoint répond **2xx**
 4. Nous passons une commande de test, vous confirmez la réception. Carte Stripe de test :
    `4242 4242 4242 4242`, date future, CVC quelconque
