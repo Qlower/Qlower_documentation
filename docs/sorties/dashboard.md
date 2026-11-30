@@ -31,7 +31,31 @@ Chaque client est rattaché à un seul espace, celui du partenaire qui nous l'a 
 
 ## Ce que vous affichez
 
-L'adresse de votre espace, pour que votre client y accède depuis votre outil sans retrouver un email reçu des semaines plus tôt. Il n'y a pas de lien propre à chaque client : affichez la même adresse à tous. Elle ne figure pas dans l'accusé de réception de vos loads ; l'adresse de staging vous est communiquée avec vos accès de test.
+L'adresse de votre espace, pour que votre client y accède depuis votre outil sans retrouver un email reçu des semaines plus tôt. Affichez la même adresse à tous, ou le [lien direct](#le-lien-direct-sur-option) de chaque client si l'option est activée. Elle ne figure pas dans l'accusé de réception de vos loads ; l'adresse de staging vous est communiquée avec vos accès de test.
+
+## Le lien direct, sur option
+
+Sur demande, nous activons pour votre compte un lien propre à chaque client, qui l'ouvre directement dans son
+dashboard, sans code.
+
+- **À usage unique, valable 7 jours** — un lien déjà utilisé ou expiré ramène à l'écran d'accès
+- **Dans l'accusé de réception de vos loads** — champ `clients[].dashboard_url`
+- **Régénéré à la demande** — `POST /api/third_party/clients/{id}/dashboard-link`, voir ci-dessous
+- **Réservé à votre client** — ce lien ouvre son compte : générez-le au moment où il clique, ne le transmettez à
+  personne d'autre
+
+```
+POST /api/third_party/clients/qlw_3b7e91d0-5c2a-4f8e-b1d6-0a9c4e27f513/dashboard-link
+```
+
+```json
+{ "status": 1, "errors": "", "results": { "dashboard_url": "https://votremarque.k7m2xq.espacefiscal.com/login?link=…" } }
+```
+
+| Code  | Cas                                    |
+| ----- | -------------------------------------- |
+| `403` | L'option n'est pas activée             |
+| `404` | Aucun de vos clients ne porte cet `id` |
 
 ## Ce que cette adresse n'est pas
 
