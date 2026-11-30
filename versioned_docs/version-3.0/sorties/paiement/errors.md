@@ -10,13 +10,13 @@ sidebar_position: 6
 |------|----------------|--------------|
 | **2xx** | Commande prise en charge | Terminé |
 | **408, 409, 425, 429** | Surcharge ou conflit temporaire | Nouvelle tentative |
-| **5xx** | Erreur de votre côté | Nouvelle tentative |
-| **Timeout** (> 30 s) | Pas de réponse | Nouvelle tentative |
-| **4xx** (autres) | Refus du payload | Échec définitif |
+| **500, 502, 503, 504** | Erreur de votre côté | Nouvelle tentative |
+| **Injoignable** ou **timeout** (> 30 s) | Connexion refusée, erreur DNS ou TLS, pas de réponse | Nouvelle tentative |
+| **Autres 4xx et 5xx** | Refus du payload, ou erreur que nous ne savons pas reprendre | Échec définitif |
 
 :::warning[Ne répondez jamais 4xx pour un incident de votre côté]
 Un 4xx est lu comme un refus définitif : nous n'insistons pas et la commande est perdue. Une base
-indisponible, une dépendance en timeout, une exception inattendue doivent renvoyer **5xx**.
+indisponible, une dépendance en timeout, une exception inattendue doivent renvoyer **500** ou **503**.
 :::
 
 ## Politique de reprise
