@@ -33,10 +33,18 @@ Chaque client est rattaché à un seul espace, celui du partenaire qui nous l'a 
 
 L'adresse de votre espace, pour que votre client y accède depuis votre outil sans retrouver un email reçu des semaines plus tôt. Affichez la même adresse à tous, ou le [lien direct](#le-lien-direct-sur-option) de chaque client si l'option est activée. Elle ne figure pas dans l'accusé de réception de vos loads ; l'adresse de staging vous est communiquée avec vos accès de test.
 
+## Comment votre client se connecte
+
+L'adresse de votre espace ouvre un écran d'accès : votre client saisit son email, reçoit un code à six
+chiffres, puis entre dans son dashboard. Il n'a aucun mot de passe à créer. Vous pouvez donc afficher cette
+adresse sans précaution : sans accès à la boîte mail du client, elle ne donne accès à rien.
+
+Transmettez-nous l'adresse email que votre client utilise réellement. C'est celle qu'il devra saisir pour retrouver les biens que vous nous avez envoyés.
+
 ## Le lien direct, sur option
 
 Sur demande, nous activons pour votre compte un lien propre à chaque client, qui l'ouvre directement dans son
-dashboard, sans code.
+dashboard, sans email ni code. Contrairement à l'adresse de votre espace, ce lien donne accès au compte.
 
 - **À usage unique, valable 7 jours** — un lien déjà utilisé ou expiré ramène à l'écran d'accès
 - **Dans l'accusé de réception de vos loads** — champ `clients[].dashboard_url`
@@ -56,13 +64,3 @@ POST /api/third_party/clients/qlw_3b7e91d0-5c2a-4f8e-b1d6-0a9c4e27f513/dashboard
 | ----- | -------------------------------------- |
 | `403` | L'option n'est pas activée             |
 | `404` | Aucun de vos clients ne porte cet `id` |
-
-## Ce que cette adresse n'est pas
-
-:::info[Cette adresse n'est pas un identifiant de connexion]
-Elle ouvre l'écran d'accès de l'espace : votre client saisit son email, reçoit un code à six chiffres, puis entre dans son espace. Il n'a aucun mot de passe à créer.
-:::
-
-Vous pouvez donc l'afficher dans votre outil sans précaution particulière : sans accès à la boîte mail du client, elle ne donne accès à rien. Chaque connexion est journalisée.
-
-Transmettez-nous l'adresse email que votre client utilise réellement. C'est celle qu'il devra saisir pour retrouver les biens que vous nous avez envoyés.
