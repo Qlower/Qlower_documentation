@@ -91,7 +91,7 @@ Les données JSON doivent respecter la structure définie dans la section [Struc
   "inigPtynm": "votre-partenaire-id",
   "apiKey": "votre-cle-api",
   "creDtTm": "2024-01-15T10:30:00+01:00",
-  "versionId": "3.0",
+  "versionId": "2.0",
   "clients": [
     {
       "client": {
@@ -112,7 +112,7 @@ Les données JSON doivent respecter la structure définie dans la section [Struc
 ### Points importants
 
 - Le champ `creDtTm` doit être au format ISO 8601 avec le fuseau horaire
-- Le `versionId` doit être `"3.0"` pour le connecteur 3.0
+- Le `versionId` doit être `"2.0"`
 - Chaque entrée de `clients` porte un bloc `client` complet : voir le message [Client](../models/client.md)
 - Tous les champs obligatoires de l'en-tête doivent être présents
 - Les tableaux peuvent être vides si aucune donnée n'est à transmettre

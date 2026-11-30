@@ -5,99 +5,105 @@ sidebar_label: Clients
 
 # Clients
 
-La route Clients vous rend vos clients tels qu'ils sont chez nous : ce que vous nous avez transmis, avec ce que vos clients ont enrichi, modifié ou ajouté eux-mêmes depuis leur espace, comme un bien complémentaire. Ce que votre client saisit prime sur vos loads.
+Relisez vos clients tels qu'ils sont chez nous : ce que vous nous avez transmis, plus ce que vos clients ont
+modifié ou ajouté depuis leur espace. Un load ne modifie jamais un objet existant : ce que votre client
+saisit est conservé.
 
-## Requête
+- **`GET /api/third_party/clients`** — tous vos clients, page par page
+- **`GET /api/third_party/clients/{id}`** — un seul client, par son `id`
+- **`POST /api/third_party/clients/{id}/dashboard-link`** — un lien d'accès direct à son dashboard, sur option, voir
+  [Lien du dashboard](./dashboard.md#le-lien-direct-sur-option)
+
+Les en-têtes, l'enveloppe de réponse et les erreurs communes sont décrits dans la
+[vue d'ensemble](./presentation.md#appeler-une-route-de-lecture).
+
+## Ce que contient un client
+
+- **Le client** — son `id`, son `email`, son nom et la date de sa dernière modification
+- **`declarants[]`** — ses déclarants actifs, chacun avec ses biens dans `properties[]`
+- **`properties[]`** — ses biens rattachés à aucun déclarant
+
+```json
+{
+  "id": "qlw_3b7e91d0-5c2a-4f8e-b1d6-0a9c4e27f513",
+  "email": "jean.dupont@example.com",
+  "firstName": "Jean",
+  "lastName": "Dupont",
+  "updatedAt": "2026-12-02T09:45:10+00:00",
+  "declarants": [
+    {
+      "id": "DECL9876543211",
+      "corporateName": "Mon Entreprise",
+      "sirenId": "123456789",
+      "properties": [
+        { "id": "exemple-propriete", "type": "A", "description": "Appartement 1", "declarantId": "DECL9876543211" }
+      ]
+    }
+  ],
+  "properties": []
+}
+```
+
+L'exemple est abrégé : chaque déclarant et chaque bien porte toutes ses clés, à `null` quand la donnée
+n'est pas renseignée.
+
+### Champs du client
+
+| Champ        | Description                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------- |
+| `id`         | Notre identifiant du client, préfixé `qlw_`                                                  |
+| `email`      | Email du client, celui qui lui sert à se connecter                                           |
+| `firstName`  | Prénom                                                                                       |
+| `lastName`   | Nom                                                                                          |
+| `updatedAt`  | Dernière modification du client, de l'un de ses déclarants ou de l'un de ses biens          |
+
+### Déclarants et biens
+
+Ils ont les mêmes clés qu'en entrée, sauf quelques-unes :
+
+| Objet     | Description des clés                          | Clés non restituées                |
+| --------- | --------------------------------------------- | ---------------------------------- |
+| Déclarant | [Déclarant](../entree/models/declarants.md)   | `associates`                       |
+| Bien      | [Propriété](../entree/models/properties.md)   | `bldgNb`, `telNumber`, `documents` |
+
+Ne sont pas restitués : les transactions, les biens désactivés et les biens de simulation. L'`id` de chaque
+objet suit la règle des [identifiants](./presentation.md#identifiants).
+
+## Lister vos clients
 
 ```
 GET /api/third_party/clients
-```
-
-Les en-têtes, l'enveloppe de réponse, la pagination et les erreurs communes sont décrits dans la [vue d'ensemble](./presentation.md#appeler-une-route-de-lecture).
-
-### Paramètres
-
-Tous les paramètres sont facultatifs.
-
-| Paramètre       | Type    | Description                                                                                                  |
-| --------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
-| `email`         | string  | Ne renvoie que le client portant cet email, sans tenir compte de la casse                                    |
-| `updated_since` | string  | Ne renvoie que les clients modifiés depuis cette date, eux, leurs déclarants ou leurs biens                  |
-| `page`          | integer | Numéro de page, à partir de 1                                                                                |
-| `page_size`     | integer | Nombre de clients par page : 100 par défaut, 500 au maximum                                                  |
-
-Sans paramètre, la route renvoie tous vos clients, par ordre de création.
-
-```
 GET /api/third_party/clients?email=jean.dupont@example.com
 GET /api/third_party/clients?updated_since=2026-12-01T00:00:00Z&page=2
 ```
 
-Pour vous resynchroniser régulièrement, conservez la date de votre dernier appel et passez-la en `updated_since`.
+| Paramètre       | Description                                                                    |
+| --------------- | ------------------------------------------------------------------------------ |
+| `email`         | Le client portant cet email, sans tenir compte de la casse                     |
+| `updated_since` | Les clients modifiés depuis cette date (ISO 8601)                              |
+| `page`          | Numéro de page, à partir de 1                                                  |
+| `page_size`     | Clients par page : 100 par défaut, 500 au maximum                              |
 
-## Réponse (200 OK)
+Tous les paramètres sont facultatifs. Les clients arrivent par ordre de création, dans `results` :
 
 ```json
-{
-  "status": 1,
-  "errors": "",
-  "results": {
-    "count": 1,
-    "page": 1,
-    "results": [
-      {
-        "id": "qlw_3b7e91d0-5c2a-4f8e-b1d6-0a9c4e27f513",
-        "email": "jean.dupont@example.com",
-        "firstName": "Jean",
-        "lastName": "Dupont",
-        "updatedAt": "2026-12-02T09:45:10+00:00",
-        "declarants": [
-          {
-            "id": "DECL9876543211",
-            "corporateName": "Mon Entreprise",
-            "sirenId": "123456789",
-            "properties": [
-              { "id": "exemple-propriete", "type": "A", "description": "Appartement 1", "declarantId": "DECL9876543211" },
-              { "id": "qlw_9f2c1b84-3d7e-4a21-9c05-6b8f2ea71d43", "type": "H", "description": "Résidence principale", "declarantId": "DECL9876543211" }
-            ]
-          }
-        ],
-        "properties": []
-      }
-    ]
-  }
-}
+{ "status": 1, "errors": "", "results": { "count": 1, "page": 1, "results": [ { "id": "qlw_…" } ] } }
 ```
 
-L'exemple est abrégé : chaque déclarant et chaque bien porte toutes les clés listées ci-dessous, à `null` quand la donnée n'est pas renseignée.
+Pour vous resynchroniser, conservez la date de votre dernier appel et passez-la en `updated_since`.
 
-### Client
+## Lire un seul client
 
-| Champ        | Type   | Description                                                                                      |
-| ------------ | ------ | ------------------------------------------------------------------------------------------------ |
-| `id`         | string | Notre identifiant du client, préfixé `qlw_`                                                      |
-| `email`      | string | Email du client, celui qui lui sert à se connecter                                               |
-| `firstName`  | string | Prénom                                                                                           |
-| `lastName`   | string | Nom                                                                                              |
-| `updatedAt`  | string | Date ISO 8601 de la dernière modification du client, de l'un de ses déclarants ou de l'un de ses biens |
-| `declarants` | array  | Ses déclarants actifs, chacun avec ses biens                                                     |
-| `properties` | array  | Ses biens rattachés à aucun de ses déclarants                                                    |
+```
+GET /api/third_party/clients/qlw_3b7e91d0-5c2a-4f8e-b1d6-0a9c4e27f513
+```
 
-### Déclarant et propriété
-
-Mêmes clés qu'en entrée, avec leur signification et leur domaine de validité :
-
-| Objet     | Message d'entrée                                      | Clés non restituées                  |
-| --------- | ----------------------------------------------------- | ------------------------------------ |
-| Déclarant | [Déclarant](../entree/models/declarants.md)           | `associates`                         |
-| Propriété | [Propriété](../entree/models/properties.md)           | `bldgNb`, `telNumber`, `documents`   |
-
-Ne sont restitués ni les transactions, ni les biens désactivés ou de simulation.
-
-Le champ `id` de chaque objet suit la règle des [identifiants](./presentation.md#identifiants).
+Le client arrive dans `results`, sans pagination. Utile pour relire un client reçu par un
+[événement](./webhooks/evenements.md).
 
 ## Erreurs
 
-| Code  | Cas                                                |
-| ----- | -------------------------------------------------- |
-| `400` | `updated_since` n'est pas une date ISO 8601 valide |
+| Code  | Cas                                                     |
+| ----- | ------------------------------------------------------- |
+| `400` | `updated_since` n'est pas une date ISO 8601 valide      |
+| `404` | Aucun de vos clients ne porte cet `id`                  |

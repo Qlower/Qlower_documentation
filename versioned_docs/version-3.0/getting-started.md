@@ -30,7 +30,7 @@ Lors de la mise en place de votre partenariat, l'équipe Qlower vous fournit :
   - `AWS_ACCESS_KEY_ID`
   - `AWS_SECRET_ACCESS_KEY`
 
-Pour être notifié des paiements effectués, vous nous transmettez en retour l'URL de votre endpoint : voir [Paiement effectué](./sorties/paiement/configuration.md).
+Pour être notifié des paiements effectués, vous nous transmettez en retour l'URL de votre endpoint : voir [Configuration des webhooks](./sorties/webhooks/configuration.md).
 
 ### 2. Choisir votre méthode d'envoi
 
