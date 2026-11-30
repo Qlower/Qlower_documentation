@@ -15,12 +15,10 @@ commande en charge.
 ```
 Content-Type: application/json
 User-Agent: Qlower-Partner-Notifier/1.0
-X-API-KEY: <votre clé api>
 X-Qlower-Signature: t=1767612138,v1=8d3f1c9a...
 ```
 
-Les deux derniers ne sont présents que si une clé, respectivement un secret, ont été convenus — voir
-[Configuration](./configuration.md).
+La vérification de `X-Qlower-Signature` est décrite dans [Configuration](./configuration.md#vérifier-la-signature).
 
 ## Payload
 
