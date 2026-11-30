@@ -198,7 +198,7 @@ Si votre client enrichit ou modifie ses données dans son espace après un load,
 :::
 
 :::warning[Renvoyez nos identifiants `qlw_`]
-Un déclarant ou un bien créé chez nous porte un identifiant préfixé `qlw_`, reçu par [événement](../sorties/evenements.md). Pour le recharger, utilisez cet identifiant : sinon, il est créé en double.
+Un déclarant ou un bien créé chez nous porte un identifiant préfixé `qlw_`, reçu par [événement](../sorties/webhooks/evenements.md). Pour le recharger, utilisez cet identifiant : sinon, il est créé en double.
 :::
 
 :::info[Indépendance]

@@ -1,11 +1,11 @@
 ---
 sidebar_position: 2
-sidebar_label: Lien du Welcome Dashboard
+sidebar_label: Lien du dashboard
 ---
 
-# Lien du Welcome Dashboard
+# Lien du dashboard
 
-Chacun de vos clients dispose d'un espace à votre marque, le Welcome Dashboard. Il y retrouve ses biens, ses déclarations et les services que vous lui avez ouverts. Il y accède par l'adresse de votre espace, la même pour tous vos clients.
+Chacun de vos clients dispose d'un espace à votre marque, le dashboard. Il y retrouve ses biens, ses déclarations et les services que vous lui avez ouverts. Il y accède par l'adresse de votre espace, la même pour tous vos clients.
 
 ## L'adresse de votre espace
 

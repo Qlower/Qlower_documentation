@@ -15,16 +15,16 @@ L'accusé de réception d'un load n'est pas une sortie : il rend compte du trait
 
 | Sortie                                              | Ce que vous obtenez                                                          | Mode                                          | Partenaires concernés                  |
 | --------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------- |
-| [Lien du Welcome Dashboard](./welcome-dashboard.md) | L'adresse de votre espace, commune à tous vos clients                        | Communiquée à l'ouverture de vos accès        | Tous                                   |
-| [Paiement effectué](./paiement/overview.md)         | La commande réglée, les biens et exercices couverts, la facture              | Webhook, route de lecture                     | Ceux qui nous délèguent l'encaissement |
-| [Événements](./evenements.md)                       | Les clients, déclarants et biens créés chez nous, les liasses acceptées      | Webhook                                       | Tous                                   |
+| [Lien du dashboard](./dashboard.md) | L'adresse de votre espace, commune à tous vos clients                        | Communiquée à l'ouverture de vos accès        | Tous                                   |
+| [Paiements effectués](./paiement.md)                | Les commandes réglées, les biens et exercices couverts, la facture              | Webhook, route de lecture                     | Ceux qui nous délèguent l'encaissement |
+| [Événements](./webhooks/evenements.md)                       | Les clients, déclarants et biens créés chez nous, les liasses acceptées      | Webhook                                       | Tous                                   |
 | [Clients](./clients.md)                             | Vos clients, leurs déclarants et leurs biens, avec leurs identifiants        | Route de lecture                              | Tous                                   |
 | [Prévisionnels](./previsionnels.md)                 | Pour chaque bien, ses simulations sur cinq ans                               | Route de lecture                              | Tous                                   |
 | [À venir](./a-venir.md)                             | Documents, factures électroniques                                            | Annoncé                                       | Tous                                   |
 
 ## Deux modes
 
-- **Nous vous appelons** : à chaque évènement, nous envoyons un `POST` vers votre endpoint. C'est le cas du paiement effectué et des événements, notifiés par webhook.
+- **Nous vous appelons** : à chaque évènement, nous envoyons un `POST` vers votre endpoint. C'est le cas des paiements effectués et des événements, notifiés par webhook.
 - **Vous nous appelez** : vous interrogez une route de lecture quand vous en avez besoin. C'est le cas de vos clients, de vos paiements et des prévisionnels.
 
 ## Appeler une route de lecture

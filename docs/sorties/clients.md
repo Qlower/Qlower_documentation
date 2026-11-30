@@ -5,7 +5,7 @@ sidebar_label: Clients
 
 # Clients
 
-La route Clients vous rend vos clients tels qu'ils sont chez nous : ce que vous nous avez transmis, avec ce que vos clients ont enrichi, modifié ou ajouté eux-mêmes depuis leur espace, comme un bien complémentaire. Ce que votre client saisit prime sur vos loads.
+La route Clients vous rend vos clients tels qu'ils sont chez nous : ce que vous nous avez transmis, avec ce que vos clients ont enrichi, modifié ou ajouté eux-mêmes depuis leur espace, comme un bien complémentaire. Un load ne modifie jamais un objet existant : ce que votre client saisit est conservé.
 
 ## Requête
 
@@ -96,8 +96,22 @@ Ne sont restitués ni les transactions, ni les biens désactivés ou de simulati
 
 Le champ `id` de chaque objet suit la règle des [identifiants](./presentation.md#identifiants).
 
+## Un seul client
+
+```
+GET /api/third_party/clients/{id}
+```
+
+Renvoie le client portant cet `id`, au même format qu'un élément de la liste, sans pagination. Utile pour
+relire un client reçu par un [événement](./webhooks/evenements.md).
+
+```
+GET /api/third_party/clients/qlw_3b7e91d0-5c2a-4f8e-b1d6-0a9c4e27f513
+```
+
 ## Erreurs
 
-| Code  | Cas                                                |
-| ----- | -------------------------------------------------- |
-| `400` | `updated_since` n'est pas une date ISO 8601 valide |
+| Code  | Cas                                                    |
+| ----- | ------------------------------------------------------ |
+| `400` | `updated_since` n'est pas une date ISO 8601 valide     |
+| `404` | Aucun de vos clients ne porte cet `id` (`clients/{id}`) |

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 ---
 
 import Tabs from '@theme/Tabs';
@@ -9,21 +9,22 @@ import TabItem from '@theme/TabItem';
 
 ## Mise en service
 
-1. Vous nous transmettez l'URL de votre endpoint de staging
-2. Nous convenons du secret de signature de staging : vous le choisissez (au moins 32 caractères
-   aléatoires) ou nous le générons. Il circule par lien à usage unique, jamais par email
-3. Nous envoyons un événement de test signé (`event_type: "ping"`) : votre endpoint répond **2xx**
-4. Nous passons une commande de test, vous confirmez la réception. Carte Stripe de test :
-   `4242 4242 4242 4242`, date future, CVC quelconque
-5. Mêmes étapes en production, avec une autre URL et un autre secret
+D'abord en staging, puis à l'identique en production, avec une autre URL et une autre clé de signature.
+
+1. **Votre URL** — vous nous transmettez l'adresse de votre endpoint
+2. **Notre clé de signature** — nous vous la fournissons
+3. **Le test** — nous envoyons un événement signé `ping` ; votre endpoint répond **2xx**
+4. **La commande de test** — nous payons avec la carte `4242 4242 4242 4242` (date future, CVC
+   quelconque) ; vous confirmez la réception
 
 ## Votre endpoint
 
-- En **HTTPS**, reçoit du JSON
-- Répond **2xx** en moins de **30 secondes** ; **500** ou **503** en cas de problème de votre côté, un
-  4xx n'est pas retenté (voir [Échecs et reprises](./errors.md))
-- Déduplique sur `event_id` : une même commande peut arriver plusieurs fois
-- Vérifie la signature de chaque appel
+- **HTTPS** — reçoit un `POST` en JSON
+- **2xx en moins de 30 secondes** — sinon nous réessayons
+- **500 ou 503** en cas de problème de votre côté — un 4xx n'est pas retenté, voir
+  [Échecs et reprises](./errors.md)
+- **Dédoublonnage sur `event_id`** — un même événement peut arriver plusieurs fois
+- **Signature vérifiée** à chaque appel — voir ci-dessous
 
 ## Vérifier la signature
 
@@ -34,7 +35,7 @@ X-Qlower-Signature: t=1767612138,v1=8d3f1c9a4b...
 ```
 
 - `t` : horodatage Unix (secondes) de l'envoi
-- `v1` : `HMAC-SHA256(secret, "<t>.<corps brut>")`, en hexadécimal
+- `v1` : `HMAC-SHA256(clé de signature, "<t>.<corps brut>")`, en hexadécimal
 
 Rejetez l'appel si la signature ne correspond pas ou si `t` a plus de 5 minutes. Calculez-la sur le
 corps brut reçu, avant tout parsing du JSON.
@@ -96,12 +97,4 @@ def is_request_authentic(headers, raw_body):
 </TabItem>
 </Tabs>
 
-Si nous changeons de secret, acceptez l'ancien et le nouveau le temps de la bascule.
-
-## Staging et production
-
-|  | Staging | Production |
-|--|---------|------------|
-| Paiements | Stripe en mode test, aucun débit | Paiements réels |
-| Factures | générées, marquées « TEST » | officielles |
-| Emails | pas d'envoi aux clients réels | envoyés aux clients |
+Si nous changeons de clé de signature, acceptez l'ancienne et la nouvelle le temps de la bascule.

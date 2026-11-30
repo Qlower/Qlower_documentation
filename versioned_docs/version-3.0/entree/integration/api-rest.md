@@ -15,7 +15,7 @@ Les endpoints varient selon l'environnement :
 
 ## Description
 
-L'endpoint `/api/third_party/loader` accepte un load au format du connecteur et lance immédiatement le traitement. Son accusé de réception indique le statut du traitement, le détail des succès et des erreurs, et pour chaque client son lien d'accès (voir [Lien du Welcome Dashboard](../../sorties/welcome-dashboard.md)).
+L'endpoint `/api/third_party/loader` accepte un load au format du connecteur et lance immédiatement le traitement. Son accusé de réception indique le statut du traitement, le détail des succès et des erreurs, et pour chaque client son lien d'accès (voir [Lien du dashboard](../../sorties/dashboard.md)).
 
 ## Headers
 
