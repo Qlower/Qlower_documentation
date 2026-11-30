@@ -44,7 +44,7 @@ Ces données se regroupent par client destinataire, dans un tableau **`clients`*
   "inigPtynm": "",
   "apiKey": "",
   "creDtTm": "",
-  "versionId": "3.0",
+  "versionId": "2.0",
   "clients": [
     {
       "client": {
@@ -71,7 +71,7 @@ L'en-tête identifie l'émetteur des données et le format utilisé. Il est obli
 | **Nom du Partenaire** |       [x]       | Id du partenaire attribué par Qlower |                       | `inigPtynm`  | Chaîne de caractères                                            |
 | **Clé d'accès**       |       [x]       | Clé d'accès générée par notre équipe |                       | `apiKey`     | Chaîne de caractères                                            |
 | **Date d'émission**   |       [x]       | Date d'émission du message           |                       | `creDtTm`    | ISO 8601 (en l'absence de fuseau horaire, fuseau Paris/France)  |
-| **Version du connecteur** |   [x]   | Version du connecteur utilisée       |                       | `versionId`  | Chaîne de caractères (**'3.0'**)                                 |
+| **Version du connecteur** |   [x]   | Version du connecteur utilisée       |                       | `versionId`  | Chaîne de caractères (**'2.0'**)                                 |
 
 ### Exemple
 
@@ -80,7 +80,7 @@ L'en-tête identifie l'émetteur des données et le format utilisé. Il est obli
   "inigPtynm": "qlower",
   "apiKey": "7Swvx0CZDKXLkeJ6iaOeH8Cb6TPdbHAL",
   "creDtTm": "2023-08-28T10:15:43.25+01:00",
-  "versionId": "3.0"
+  "versionId": "2.0"
 }
 ```
 
@@ -98,7 +98,7 @@ Chaque entrée de `clients` désigne un client final et porte son propre lot de 
   "inigPtynm": "",
   "apiKey": "",
   "creDtTm": "",
-  "versionId": "3.0",
+  "versionId": "2.0",
   "clients": [
     {
       "client": {
@@ -214,7 +214,7 @@ Le plus petit load utile : un client et un bien, avec leurs seuls champs obligat
   "inigPtynm": "votre-identifiant-partenaire",
   "apiKey": "votre-cle-api",
   "creDtTm": "2026-10-01T09:00:00+02:00",
-  "versionId": "3.0",
+  "versionId": "2.0",
   "clients": [
     {
       "client": {
@@ -247,7 +247,7 @@ Exemple complet illustrant toutes les sections, avec un déclarant, ses proprié
   "inigPtynm": "tristan",
   "apiKey": "YcSk0ZAab6ahG7Kgimu138qFtV4DNKPB",
   "creDtTm": "2020-10-10",
-  "versionId": "3.0",
+  "versionId": "2.0",
   "clients": [
     {
       "client": {

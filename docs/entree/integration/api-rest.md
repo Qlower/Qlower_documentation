@@ -180,7 +180,7 @@ const load = {
   inigPtynm: "qlower",
   apiKey: "votre-cle-api",
   creDtTm: new Date().toISOString(),
-  versionId: "3.0",
+  versionId: "2.0",
   clients: [
     {
       client: {
@@ -219,7 +219,7 @@ load = {
     'inigPtynm': 'qlower',
     'apiKey': 'votre-cle-api',
     'creDtTm': datetime.now().isoformat(),
-    'versionId': '3.0',
+    'versionId': '2.0',
     'clients': [
         {
             'client': {
