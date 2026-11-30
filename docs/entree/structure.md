@@ -197,6 +197,10 @@ Voir le message [Document](./models/documents.md) pour la liste complète des ch
 Si votre client enrichit ou modifie ses données dans son espace après un load, ce sont ses informations qui priment. Vous les récupérez en [sortie](../sorties/clients.md).
 :::
 
+:::warning[Renvoyez nos identifiants `qlw_`]
+Un déclarant ou un bien créé chez nous porte un identifiant préfixé `qlw_`, reçu par [événement](../sorties/evenements.md). Pour le recharger, utilisez cet identifiant : sinon, il est créé en double.
+:::
+
 :::info[Indépendance]
 **Propriétés ou documents** : il est possible de lier des **documents** et des **propriétés** indépendamment. Assurez-vous de respecter la structure de lien entre les entités.
 :::

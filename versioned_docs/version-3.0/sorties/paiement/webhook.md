@@ -89,6 +89,9 @@ Les deux derniers ne sont présents que si une clé, respectivement un secret, o
 | `order.renewed` | Échéance de renouvellement d'un abonnement existant |
 | `ping` | Test manuel pendant l'intégration. Ne contient que `event_type` et `timestamp` — répondez 2xx sans rien traiter |
 
+Le même endpoint reçoit aussi les [événements](../evenements.md). Répondez 2xx à un `event_type` que
+vous ne traitez pas.
+
 Un `order.renewed` porte le même abonnement qu'un `order.created` antérieur, mais un nouvel exercice
 dans `coverage` : il prolonge un dossier, il n'en ouvre pas un nouveau.
 
@@ -222,8 +225,7 @@ app.post('/api/qlower/orders', express.raw({ type: 'application/json' }), async 
   if (!isRequestAuthentic(req.headers, req.body)) return res.sendStatus(401);
 
   const event = JSON.parse(req.body);
-  if (event.event_type === 'ping') return res.sendStatus(200);
-  if (!HANDLED_EVENTS.has(event.event_type)) return res.sendStatus(400);
+  if (!HANDLED_EVENTS.has(event.event_type)) return res.sendStatus(200);
 
   try {
     await db.transaction(async tx => {
@@ -263,10 +265,8 @@ def handle_qlower_order():
         return '', 401
 
     event = request.get_json()
-    if event['event_type'] == 'ping':
-        return '', 200
     if event['event_type'] not in HANDLED_EVENTS:
-        return '', 400
+        return '', 200
 
     try:
         with db.session.begin():
