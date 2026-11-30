@@ -41,32 +41,24 @@ Rejetez l'appel si la signature ne correspond pas ou si `t` a plus de 5 minutes.
 corps brut reçu, avant tout parsing du JSON.
 
 <Tabs groupId="langage">
-<TabItem value="js" label="Node.js / Express">
+<TabItem value="js" label="Node.js">
 
 ```javascript
 const crypto = require('crypto');
 
-const TOLERANCE_SECONDS = 300;
-
-function isRequestAuthentic(headers, rawBody) {
-  const signature = headers['x-qlower-signature'] || '';
-  const { t, v1 } = Object.fromEntries(signature.split(',').map(part => part.split('=')));
-  if (!t || !v1) return false;
-  if (Math.abs(Date.now() / 1000 - Number(t)) > TOLERANCE_SECONDS) return false;
-
+function isFromQlower(signatureHeader, rawBody) {
+  const { t, v1 = '' } = Object.fromEntries(signatureHeader.split(',').map((part) => part.split('=')));
   const expected = crypto
     .createHmac('sha256', process.env.QLOWER_WEBHOOK_SECRET)
-    .update(`${t}.`)
-    .update(rawBody)
+    .update(`${t}.${rawBody}`)
     .digest('hex');
-
-  return v1.length === expected.length
-    && crypto.timingSafeEqual(Buffer.from(v1), Buffer.from(expected));
+  const isRecent = Math.abs(Date.now() / 1000 - t) < 300;
+  return isRecent && v1.length === expected.length && crypto.timingSafeEqual(Buffer.from(v1), Buffer.from(expected));
 }
 ```
 
 </TabItem>
-<TabItem value="python" label="Python / Flask">
+<TabItem value="python" label="Python">
 
 ```python
 import hashlib
@@ -74,24 +66,16 @@ import hmac
 import os
 import time
 
-TOLERANCE_SECONDS = 300
 
-
-def is_request_authentic(headers, raw_body):
-    signature = headers.get('X-Qlower-Signature', '')
-    parts = dict(p.split('=', 1) for p in signature.split(',') if '=' in p)
-    if 't' not in parts or 'v1' not in parts:
-        return False
-    if abs(time.time() - int(parts['t'])) > TOLERANCE_SECONDS:
-        return False
-
+def is_from_qlower(signature_header, raw_body):
+    parts = dict(part.split('=', 1) for part in signature_header.split(',') if '=' in part)
     expected = hmac.new(
         os.environ['QLOWER_WEBHOOK_SECRET'].encode(),
-        f"{parts['t']}.".encode() + raw_body,
+        f"{parts.get('t')}.".encode() + raw_body,
         hashlib.sha256,
     ).hexdigest()
-
-    return hmac.compare_digest(parts['v1'], expected)
+    is_recent = abs(time.time() - int(parts.get('t', 0))) < 300
+    return is_recent and hmac.compare_digest(parts.get('v1', ''), expected)
 ```
 
 </TabItem>
