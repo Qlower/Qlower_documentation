@@ -21,6 +21,7 @@ Ci-dessous, une liste des types de documents acceptés avec leurs descriptions r
 | 59       | Extrait K-bis                                                |
 | 60       | Tableau des apports et retraits en compte courant d'associés |
 | 61       | Memento fiscal                                               |
+| 89       | Relevé bancaire                                              |
 
 ---
 
